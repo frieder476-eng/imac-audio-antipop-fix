@@ -5,7 +5,27 @@ Linux ALSA codec configuration for the Apple iMac12,1 (Mid 2011) with Cirrus Log
 ## Tested configuration
 One iMac12,1, codec vendor 0x10134206, subsystem 0x106b0900, address 0; Linux Mint 22.3, kernel 6.14.0-37-generic, PipeWire 1.0.5, WirePlumber 0.4.17. Playback, microphone and pop-free user switching after reboot were confirmed with manual installation. The tested machine already used snd_hda_intel power_save=0 and power_save_controller=N; their necessity is unknown and this package does not change them.
 
-## Install
+## Debian package (recommended for Linux Mint)
+
+[Download the .deb package](https://github.com/frieder476-eng/imac-audio-antipop-fix/raw/refs/heads/main/imac-audio-antipop-fix_1.0~rc1_all.deb) · [SHA-256 checksum](SHA256SUMS)
+
+Open the downloaded file in your graphical package installer, or run in its download directory:
+
+```bash
+sudo apt install ./imac-audio-antipop-fix_1.0~rc1_all.deb
+```
+
+Reboot manually after successful installation. The package checks the model, codec, kernel configuration and conflicting files. If you already installed the fix manually, remove that installation using the original uninstall script and reboot before installing the Debian package. Do not mix the two installation methods.
+
+To uninstall the Debian package:
+
+```bash
+sudo apt remove imac-audio-antipop-fix
+```
+
+Reboot manually after successful removal. Modified configuration files are preserved with a warning and may require manual cleanup. The Debian package format and maintainer-script syntax have been checked; installation and removal on real target hardware have not yet been validated.
+
+## Alternative: manual script installation
 Requires git (or download via Code > Download ZIP), initramfs-tools, two HDA controllers, and CONFIG_SND_HDA_PATCH_LOADER=y. Back up your system and retain a recovery boot option. Inspect the scripts before running them as root.
 
 ```bash
@@ -23,7 +43,7 @@ cat /sys/class/sound/hwC*D0/hints
 
 Look for power_save_node = no and power_down_unused = no on the matching codec. Test playback, microphone and session switching.
 
-## Uninstall
+## Uninstall the manual script installation
 From the same checkout:
 ```bash
 sudo bash uninstall.sh
