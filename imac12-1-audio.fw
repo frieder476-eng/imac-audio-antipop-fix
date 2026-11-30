@@ -1,0 +1,6 @@
+[codec]
+0x10134206 0x106b0900 0
+
+[hint]
+power_save_node = no
+power_down_unused = no
